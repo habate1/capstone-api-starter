@@ -29,10 +29,12 @@ public class CategoryService
         return categoryRepository.findById(categoryId);
     }
 
+    // create a new category
     public Category create(Category category)
     {
-        // create a new category
-        return null;
+        //
+        category.setCategoryId(0);
+        return categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
