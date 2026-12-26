@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
@@ -39,8 +41,17 @@ public class CategoryService
 
     public Category update(int categoryId, Category category)
     {
-        // update category and return the updated category
-        return null;
+        // look up the existing category by categoryId
+        // and handle if not found
+        Category existing = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        // copy each editable field from newData onto the existing category
+        existing.setName(category.getName());
+        existing.setDescription(category.getDescription());
+
+        return categoryRepository.save(existing);
+
     }
 
     public void delete(int categoryId)
