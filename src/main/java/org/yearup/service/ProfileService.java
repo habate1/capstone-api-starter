@@ -35,6 +35,6 @@ public class ProfileService
         existing.setState(profile.getState());
         existing.setCity(profile.getCity());
         existing.setZip(profile.getZip());
-        return existing;
+        return profileRepository.save(existing);
     }
 }
