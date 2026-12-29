@@ -28,7 +28,7 @@ public class ProfileController {
     }
 
     @GetMapping
-    public Profile getProfile(Principal principal, int id) {
+    public Profile getProfile(Principal principal) {
 
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
