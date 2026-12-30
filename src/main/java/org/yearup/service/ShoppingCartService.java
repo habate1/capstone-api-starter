@@ -63,4 +63,15 @@ public class ShoppingCartService
     {
         shoppingCartRepository.deleteByUserId(userId);
     }
+
+    public void updateQuantity(int userId, int productId, int quantity)
+    {
+        CartItem item = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (item != null)
+        {
+            item.setQuantity(quantity);
+            shoppingCartRepository.save(item);
+        }
+    }
 }
