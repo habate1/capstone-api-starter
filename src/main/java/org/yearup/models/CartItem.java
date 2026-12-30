@@ -16,9 +16,17 @@ public class CartItem
 
     @Column(name = "product_id")
     private int productId;
+    @ManyToOne
+    @JoinColumn(name = "product_id", insertable = false, updatable = false)
+    private Product product;
 
     @Column(name = "quantity")
     private int quantity = 1;
+
+    public Product getProduct()
+    {
+        return product;
+    }
 
     public int getCartItemId()
     {
